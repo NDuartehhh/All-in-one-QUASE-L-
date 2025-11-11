@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<title>All-in-One AI • Imagem</title>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- estilos globais do projeto (o mesmo style.css do index) -->
+<link href="style.css" rel="stylesheet"/>
+<!-- estilos específicos desta página -->
+<link href="imagem.css" rel="stylesheet"/>
+<!-- ícones -->
+<link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+</head>
+<script src="funcoes-img/modelos.js"></script>
+
+<body class="bg-[#050609] text-white">
+<div class="min-h-screen grid grid-cols-[256px_1fr]">
+<!-- ===== SIDEBAR (igual a do index) ===== -->
+<aside class="hidden md:flex flex-col bg-side/95 backdrop-blur-sm border-r border-white/10 sticky top-0 h-screen">
+<!-- Topo da sidebar: botões de menu e configurações -->
+<div class="px-4 pt-3 pb-2 flex items-center justify-between">
+<button aria-label="Abrir menu" class="icon-btn focus-ring">
+<svg aria-hidden="true" fill="none" height="18" viewbox="0 0 24 24" width="18">
+<path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"></path>
+</svg>
+</button>
+<button aria-label="Preferências" class="icon-btn focus-ring">
+<svg aria-hidden="true" fill="none" height="18" viewbox="0 0 24 24" width="18">
+<circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.4"></circle>
+<path d="M19.4 15a1.6 1.6 0 0 0 .32 1.76l.08.1a1.9 1.9 0 0 1-2.69 2.69l-.1-.08A1.6 1.6 0 0 0 15 19.4l-.1.04a1.6 1.6 0 0 0-1 1.46V21a2 2 0 0 1-4 0v-.1a1.6 1.6 0 0 0-1-1.46l-.1-.04a1.6 1.6 0 0 0-1.76-.32l-.1.08a1.9 1.9 0 0 1-2.69-2.69l.08-.1A1.6 1.6 0 0 0 4.6 17l-.04-.1a1.6 1.6 0 0 0-1.46-1H3a2 2 0 0 1 0-4h.1a1.6 1.6 0 0 0 1.46-1l.04-.1a1.6 1.6 0 0 0-.32-1.76l-.08-.1A1.9 1.9 0 0 1 4.89 4.1l.1.08A1.6 1.6 0 0 0 7 4.6l.1-.04a1.6 1.6 0 0 0 1-1.46V3a2 2 0 0 1 4 0v.1a1.6 1.6 0 0 0 1 1.46l.1.04a1.6 1.6 0 0 0 1.76.32l.1-.08A1.9 1.9 0 1 1 19.11 6l-.08.1A1.6 1.6 0 0 0 19.4 9l.04.1c.2.43.62.74 1.1.8H21a2 2 0 0 1 0 4h-.1a1.6 1.6 0 0 0-1.46 1l-.04.1Z" opacity=".38" stroke="currentColor" stroke-width="1.2"></path>
+</svg>
+</button>
+</div>
+<!-- Busca -->
+<div class="px-3">
+<label class="sr-only" for="sidebar-search">Buscar</label>
+<div class="flex items-center gap-2 surface bd rounded-xl px-3 h-10">
+<svg aria-hidden="true" class="text-white/70" fill="none" height="16" viewbox="0 0 24 24" width="16">
+<path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"></path>
+</svg>
+<input class="flex-1 bg-transparent text-white/90 placeholder-white/55 text-sm focus:outline-none" id="sidebar-search" placeholder="Buscar Ctrl+K"/>
+</div>
+</div>
+<!-- Navegação e listas -->
+<nav class="mt-4 px-2 text-sm thin-scroll overflow-y-auto">
+<!-- Links principais -->
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl bg-white/5 text-white" href="index.html">
+<svg aria-hidden="true" fill="none" height="16" viewbox="0 0 24 24" width="16"><path d="M4 7h16M4 12h10M4 17h7" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg>
+                Bate‑papo
+              </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="voz.html">
+<svg aria-hidden="true" fill="none" height="16" viewbox="0 0 24 24" width="16"><path d="M12 14a3 3 0 0 0 3-3V7a3 3 0 1 0-6 0v4a3 3 0 0 0 3 3Z" stroke="currentColor" stroke-width="1.6"></path><path d="M19 11a7 7 0 0 1-14 0M12 18v3" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"></path></svg>
+                Voz
+              </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="">
+<svg aria-hidden="true" fill="none" height="16" viewbox="0 0 24 24" width="16"><rect height="7" rx="1.5" stroke="currentColor" stroke-width="1.6" width="7" x="4" y="4"></rect><rect height="7" rx="1.5" stroke="currentColor" stroke-width="1.6" width="7" x="13" y="13"></rect><rect height="7" opacity=".55" rx="1.5" stroke="currentColor" stroke-width="1.6" width="7" x="13" y="4"></rect><rect height="7" opacity=".55" rx="1.5" stroke="currentColor" stroke-width="1.6" width="7" x="4" y="13"></rect></svg>
+                Galeria
+                <span class="ml-auto h-2 w-2 rounded-full bg-brand"></span>
+</a>
+</li>
+</ul>
+<!-- Módulos -->
+<div class="mt-5 px-1 text-white/60 uppercase tracking-wide text-[11px]">Módulos</div>
+<ul class="mt-2 space-y-1">
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="imagem.html">
+<!-- Ícone Imagem -->
+<svg aria-hidden="true" fill="none" height="16" viewbox="0 0 24 24" width="16">
+<rect height="14" rx="2" stroke="currentColor" stroke-width="1.6" width="18" x="3" y="4"></rect>
+<path d="M5 16l4-5 4 5 6-7 4 7" opacity=".6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+</svg>
+                Imagem
+              </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="video.html">
+<!-- Ícone Vídeo -->
+<svg aria-hidden="true" fill="none" height="16" viewbox="0 0 24 24" width="16">
+<rect height="14" rx="2" stroke="currentColor" stroke-width="1.6" width="14" x="3" y="4"></rect>
+<path d="M10 9l5 3.5-5 3.5V9z" fill="currentColor"></path>
+</svg>
+                Vídeo
+              </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="audio-fala.html">
+<!-- Ícone Áudio &amp; Fala -->
+<svg aria-hidden="true" fill="none" height="16" viewbox="0 0 24 24" width="16">
+<path d="M12 14a3 3 0 0 0 3-3V7a3 3 0 1 0-6 0v4a3 3 0 0 0 3 3Z" stroke="currentColor" stroke-width="1.6"></path>
+<path d="M19 11a7 7 0 0 1-14 0M12 18v3" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"></path>
+</svg>
+                Áudio &amp; Fala
+              </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="marketing.html">
+<!-- Ícone Marketing -->
+<svg aria-hidden="true" fill="none" height="16" viewbox="0 0 24 24" width="16">
+<path d="M4 10h4l7-4v12l-7-4H4v-4Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+<path d="M15 9l5-3v12l-5-3V9Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+</svg>
+                Marketing
+              </a>
+</li>
+</ul>
+<!-- Projetos -->
+<div class="mt-5 px-1 text-white/60 uppercase tracking-wide text-[11px]">Projetos</div>
+<ul class="mt-2 space-y-1">
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="novo-projeto.html"><svg aria-hidden="true" fill="none" height="16" viewbox="0 0 24 24" width="16"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"></path></svg>Novo projeto</a></li>
+<li><a class="block px-3 py-2 rounded-xl text-white/60 hover:bg-white/5" href="">Ver todos</a></li>
+</ul>
+<!-- Histórico -->
+<div class="mt-5 px-1 text-white/60 uppercase tracking-wide text-[11px]">Histórico</div>
+<ul class="mt-2 space-y-1">
+<li class="px-3 py-1 text-[11px] text-white/50">October</li>
+<li><a class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="">Últimas notícias: política, sa...</a></li>
+<li><a class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="">Design de Páginas Marketin...</a></li>
+<li><a class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="">React Native Web IMC Calcu...</a></li>
+<li class="px-3 pt-2 text-[11px] text-white/50">September</li>
+<li><a class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="">Documentação Corporativa...</a></li>
+<li><a class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="">Grok: tarefas, projetos e su...</a></li>
+<li><a class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="">React Native App Interface F...</a></li>
+<li><a class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="">Análise Humana com Excel...</a></li>
+<li><a class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="">Dominando Lógica JavaScript...</a></li>
+<li><a class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="">Edição de imagem: análise e...</a></li>
+<li><a class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="">Estruturando HTML para La...</a></li>
+<li><a class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="">Ver todos</a></li>
+</ul>
+<!-- Rodapé da sidebar -->
+<div class="mt-auto p-3 text-right text-[12px] text-white/60">Privado</div>
+</nav>
+<!-- Botão de alternância de tema (sol/lua) -->
+<div class="px-3 pb-4 flex justify-center">
+<button aria-label="Alternar tema" class="theme-toggle focus-ring" id="theme-toggle">
+<!-- Ícone Sol -->
+<svg aria-hidden="true" class="icon-sun" fill="none" height="16" viewbox="0 0 24 24" width="16">
+<circle cx="12" cy="12" r="3.3" stroke="currentColor" stroke-width="1.5"></circle>
+<path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+</svg>
+<!-- Ícone Lua -->
+<svg aria-hidden="true" class="icon-moon" fill="none" height="16" viewbox="0 0 24 24" width="16">
+<path d="M21 12.79A9 9 0 0 1 11.21 3a7 7 0 1 0 9.79 9.79Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+</svg>
+<span class="knob"></span>
+</button>
+</div>
+</aside>
+<!-- ===== /SIDEBAR ===== -->
+<!-- ===== CONTEÚDO ===== -->
+<main class="img-page flex flex-col min-h-screen">
+<div class="img-body flex flex-1 min-h-0">
+<!-- ESQUERDA: prompt + lista -->
+<section class="img-main">
+<!-- barra prompt (já fica lá em cima porque tiramos o header) -->
+<div class="img-prompt-bar">
+<input class="img-prompt-input" id="img-prompt-input" placeholder="cute 3d stitch, cinematic lighting, studio render" type="text"/>
+<div class="img-tabs">
+<button class="img-tab active">Image</button>
+<button class="img-tab">Video</button>
+<button class="img-tab">Flow State</button>
+</div>
+<button class="img-generate-btn h-9 px-4">
+<span>Generate</span>
+<span class="text-xs bg-white/10 px-2 py-0.5 rounded-full">34</span>
+</button>
+</div>
+<!-- alerta -->
+<div class="img-plan-alert">
+<span class="img-plan-icon">⚡</span>
+<p>You are currently on a free plan. <b>Upgrade for priority generations, additional token credits, and much more!</b></p>
+<button class="img-upgrade-btn">Upgrade</button>
+</div>
+<h2 class="img-gallery-title">Saturday, 19 April 2025</h2>
+<!-- galeria -->
+<div class="img-grid" id="img-grid">
+<article class="img-card">
+<img alt="" class="img-thumb" src="https://images.unsplash.com/photo-1584395630827-860eee694d7b?q=60&amp;w=600"/>
+<div class="img-meta">
+<h3 class="img-name">stitch minecraft</h3>
+<p class="img-info">Leonardo Lightning · 1024 × 576 · Fast</p>
+</div>
+</article>
+<article class="img-card">
+<img alt="" class="img-thumb" src="https://images.unsplash.com/photo-1546436836-07a91091f160?q=60&amp;w=601"/>
+<div class="img-meta">
+<h3 class="img-name">stitch toy</h3>
+<p class="img-info">Lucid Origin · 1024 × 1024 · Medium</p>
+</div>
+</article>
+</div>
+</section>
+<!-- DIREITA: barra de personalização (fixa e com scroll próprio) -->
+<section class="img-right-panel">
+<!-- Model com vídeo de fundo e card na frente -->
+<div class="vmodel-wrapper">
+<div class="vmodel-video-box">
+<video autoplay="" class="vmodel-video" loop="" muted="" src="vídeo.mp4"></video>
+</div>
+<div class="vmodel-card">
+<span class="vmodel-mini">Model</span>
+<div class="vmodel-value">
+                Lucid Origin
+                <i class="fa-solid fa-caret-down ml-auto opacity-80 text-[10px]"></i>
+</div>
+</div>
+</div>
+<!-- Prompt Enhance -->
+<div class="vcard">
+<div class="vcard-body">
+<div class="vcard-title-row">
+<span class="vcard-icon-box"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+<div>
+<p class="vcard-mini">Prompt Enhance</p>
+<p class="vcard-value">Auto</p>
+</div>
+</div>
+<button class="vcard-caret"><i class="fa-solid fa-chevron-down"></i></button>
+</div>
+</div>
+<!-- Style -->
+<div class="vcard">
+<div class="vcard-body">
+<div class="vcard-title-row">
+<span class="vcard-icon-box"><i class="fa-solid fa-flask"></i></span>
+<div>
+<p class="vcard-mini">Style</p>
+<p class="vcard-value">Dynamic</p>
+</div>
+</div>
+<button class="vcard-caret"><i class="fa-solid fa-chevron-down"></i></button>
+</div>
+</div>
+<!-- Generation Mode -->
+<div class="vblock">
+<p class="vblock-title">Generation Mode</p>
+<div class="vblock-row">
+<button class="vblock-pill active">Fast</button>
+<button class="vblock-pill">Ultra <span class="vdiamond">◆</span></button>
+</div>
+</div>
+<!-- Image Dimensions -->
+<div class="vblock">
+<p class="vblock-title">
+              Image Dimensions
+              <i class="fa-solid fa-circle-question text-[10px] opacity-40 ml-1"></i>
+</p>
+<div class="vdim-row">
+<button class="vdim-btn active">
+<span class="vdim-icon"><span class="vdim-rect vdim-23"></span></span>
+<span class="vdim-text">2:3</span>
+</button>
+<button class="vdim-btn">
+<span class="vdim-icon"><span class="vdim-rect vdim-11"></span></span>
+<span class="vdim-text">1:1</span>
+</button>
+<button class="vdim-btn">
+<span class="vdim-icon"><span class="vdim-rect vdim-169"></span></span>
+<span class="vdim-text">16:9</span>
+</button>
+<button class="vdim-btn">
+<span class="vdim-icon vdim-custom-icon">
+<span class="vdim-rect vdim-custom-front"></span>
+<span class="vdim-rect vdim-custom-back"></span>
+</span>
+<span class="vdim-text">Custom</span>
+</button>
+</div>
+<!-- tamanhos -->
+<div class="vsize-row">
+<button class="vsize-btn">
+                Small
+                <span>1024×1024</span>
+</button>
+<button class="vsize-btn active">
+                Medium
+                <span>1200×1200</span>
+</button>
+<button class="vsize-btn">
+                Large <span class="vdiamond inline-block ml-1">◆</span>
+<span>1440×1440</span>
+</button>
+</div>
+</div>
+<!-- Number of images -->
+<div class="vblock">
+<p class="vblock-title">Number of images</p>
+<div class="vnumber-row">
+<button class="vnumber-btn">1</button>
+<button class="vnumber-btn">2</button>
+<button class="vnumber-btn">3</button>
+<button class="vnumber-btn active">4</button>
+<button class="vnumber-btn vnumber-btn--chevron">
+<i class="fa-solid fa-chevron-down"></i>
+</button>
+</div>
+</div>
+<!-- Private Mode -->
+<div class="vblock vblock-between">
+<p class="vblock-title">Private Mode</p>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-white/10 rounded-full peer peer-checked:bg-purple-500/80 transition">
+<div class="absolute top-[3px] left-[3px] h-4 w-4 bg-white rounded-full transition peer-checked:translate-x-5"></div>
+</div>
+</label>
+</div>
+<!-- Add to collection -->
+<div class="vdropdown">
+<span>Add to Collection</span>
+<i class="fa-solid fa-chevron-down"></i>
+</div>
+<!-- Advanced settings -->
+<div class="vdropdown">
+<span>Advanced Settings</span>
+<i class="fa-solid fa-chevron-down"></i>
+</div>
+<!-- Reset -->
+<div class="vreset-wrap">
+<button class="vreset-btn">
+<i class="fa-solid fa-rotate-left"></i>
+              Reset to Defaults
+            </button>
+</div>
+</section>
+</div>
+</main>
+</div>
+<script src="imagem.js"></script>
+</body>
+</html>

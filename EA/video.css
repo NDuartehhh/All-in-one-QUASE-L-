@@ -1,0 +1,114 @@
+/* ===== base e layout ===== */
+.video-page{
+  background: radial-gradient(circle at 10% -20%, rgba(61,119,255,.12), transparent 55%), #050609;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+.video-body{display:flex;min-height:0;height:100vh}
+
+/* coluna central */
+.video-main{
+  flex:1;min-width:0;padding:1rem 1.5rem 1.5rem;
+  display:flex;flex-direction:column;gap:1rem;overflow:hidden;
+}
+
+/* ===== prompt fixo ===== */
+.vm-prompt-shell{position:sticky;top:0;z-index:10;background:linear-gradient(180deg,#050609 72%,rgba(5,6,9,0));padding-bottom:.4rem}
+.vm-prompt-box{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.03);border-radius:.9rem;display:flex;align-items:center;gap:.5rem;padding:.45rem .5rem}
+.vm-prompt-icon{width:34px;height:34px;border-radius:.7rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.02);display:grid;place-items:center;color:rgba(255,255,255,.7);font-size:.8rem}
+.vm-prompt-input{flex:1;background:transparent;border:none;outline:none;font-size:.78rem}
+.vm-prompt-generate{display:flex;align-items:center;gap:.45rem;background:#1f2736;border:1px solid rgba(255,255,255,.03);border-radius:.6rem;padding:.35rem .7rem;font-size:.7rem;font-weight:500}
+.vm-prompt-generate:hover{background:#253041}
+.vm-prompt-credits{display:flex;align-items:center;gap:.25rem;background:rgba(255,255,255,.08);padding:.1rem .45rem;border-radius:999px;font-size:.6rem}
+.vm-prompt-tabs{display:flex;gap:.35rem;margin-top:.55rem}
+.vm-tab{background:#111623;border:1px solid transparent;padding:.35rem .85rem;border-radius:.5rem .5rem 0 0;font-size:.65rem;color:rgba(255,255,255,.55)}
+.vm-tab.active{background:rgba(255,255,255,.05);border-color:rgba(203,138,255,.4);color:#fff}
+
+/* ===== área de vídeos (rola) ===== */
+.video-scroll-area{flex:1;min-height:0;overflow-y:auto;padding-top:.2rem}
+.video-plan-alert{background:linear-gradient(90deg,rgba(222,143,0,.12),rgba(0,0,0,0));border:1px solid rgba(255,255,255,.03);border-radius:.9rem;padding:.7rem .9rem;display:flex;align-items:center;gap:.5rem;margin-bottom:1.2rem;font-size:.73rem}
+.video-upgrade-btn{margin-left:auto;background:linear-gradient(160deg,#ff1cd4,#ff8c40);font-size:.63rem;padding:.2rem .55rem;border-radius:999px}
+.video-gallery-title{font-size:.75rem;color:rgba(255,255,255,.28);margin-bottom:.6rem}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:1rem;padding-bottom:2rem}
+.video-card{background:rgba(255,255,255,.01);border:1px solid rgba(255,255,255,.01);border-radius:.9rem;overflow:hidden;position:relative}
+.video-thumb{width:100%;aspect-ratio:16/9;object-fit:cover}
+.video-card-overlay{position:absolute;inset:.4rem .4rem auto auto;display:flex;gap:.4rem}
+.video-card-btn{width:28px;height:28px;border-radius:999px;background:rgba(0,0,0,.45);display:grid;place-items:center;font-size:.68rem;color:#fff}
+.video-meta{padding:.5rem .6rem .55rem}
+.video-name{font-size:.7rem;font-weight:600}
+.video-info{font-size:.6rem;color:rgba(255,255,255,.35)}
+
+/* ===== painel direito ===== */
+.video-right-panel{
+  width:280px;border-left:1px solid rgba(255,255,255,.03);
+  background:rgba(4,5,8,.45);padding:1rem .85rem 1rem;
+  overflow-y:auto;height:100vh;position:sticky;top:0
+}
+
+/* ===== topo MODEL ===== */
+.vvid-model-box{position:relative;height:85px;border-radius:.9rem;overflow:hidden;margin-bottom:.85rem;border:1px solid rgba(255,255,255,.03)}
+.vvid-model-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
+.vvid-model-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:90%;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.05);border-radius:.65rem;padding:.38rem .6rem .48rem;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.vvid-model-mini{display:inline-block;font-size:.58rem;color:#e8d8ff;margin-bottom:.2rem}
+.vvid-model-value{display:flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:500}
+
+/* selects com vídeo */
+.vvid-select{width:100%;height:44px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.03);border-radius:.6rem;display:flex;align-items:center;justify-content:space-between;padding:0 .55rem;margin-bottom:.4rem;font-size:.7rem;position:relative;overflow:hidden}
+.vvid-select--video .vvid-select-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.3) contrast(1.1) brightness(.85);opacity:.9}
+.vvid-select--video::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.25) 60%,rgba(0,0,0,.6));z-index:0}
+.vvid-select-label{position:relative;z-index:1}
+.vvid-select i{position:relative;z-index:1;font-size:.6rem;opacity:.8}
+
+/* prompt enhance */
+.vvid-small-card{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.03);border-radius:.6rem;padding:.45rem .6rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.65rem}
+.vvid-small-card--tall{min-height:46px}
+.vvid-small-left{display:flex;align-items:center;gap:.5rem}
+.vvid-small-text{display:flex;flex-direction:column;line-height:1}
+.vvid-small-mini{font-size:.58rem;color:rgba(255,255,255,.55)}
+.vvid-small-value{font-size:.7rem;color:#fff}
+
+/* blocos */
+.vvid-block{margin-bottom:.85rem}
+.vvid-block-title-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem}
+.vvid-block-title{font-size:.62rem;text-transform:uppercase;letter-spacing:.04em;color:rgba(255,255,255,.4)}
+.vvid-clear{font-size:.6rem;display:flex;gap:.25rem;align-items:center;opacity:.55}
+
+/* style buttons */
+.vvid-style-grid{display:flex;flex-direction:column;gap:.4rem}
+.vvid-style-btn{background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.02);border-radius:.55rem;height:42px;display:flex;align-items:center;gap:.45rem;padding-left:.65rem;font-size:.67rem}
+.vvid-style-btn i{font-size:.78rem;opacity:.7}
+.vvid-style-btn.active{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.02)}
+
+/* generation mode */
+.vvid-gen-row{display:flex;gap:.4rem}
+.vvid-gen-btn{flex:1;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.015);border-radius:.55rem;padding:.35rem .25rem .4rem;display:flex;flex-direction:column;gap:.1rem;font-size:.65rem}
+.vvid-gen-btn small{font-size:.55rem;opacity:.6}
+.vvid-gen-btn.active{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.05)}
+.vdiamond{background:linear-gradient(140deg,#ff57da,#6d5cff);width:15px;height:15px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-size:.6rem;margin-left:auto}
+
+/* video dimensions */
+.vvid-dim-row{display:grid;grid-template-columns:repeat(4,minmax(48px,1fr));gap:.5rem}
+.vvid-dim-btn{background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.015);border-radius:.55rem;padding:.38rem .25rem .45rem;display:flex;flex-direction:column;gap:.35rem;align-items:center;font-size:.6rem}
+.vvid-dim-btn.active{background:rgba(203,138,255,.17);border-color:rgba(203,138,255,.4)}
+.vvid-dim-icon{border:1px solid rgba(255,255,255,.6);border-radius:.35rem;background:rgba(0,0,0,.14);display:block}
+.vvid-dim-23{width:15px;height:25px}
+.vvid-dim-43{width:22px;height:25px}
+.vvid-dim-169{width:28px;height:18px}
+.vvid-dim-916{width:15px;height:32px}
+
+/* number of videos */
+.vvid-num-row{display:flex;gap:.35rem}
+.vvid-num-btn{flex:1;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.015);border-radius:.55rem;height:30px;display:grid;place-items:center;font-size:.67rem}
+.vvid-num-btn.active{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.05)}
+.vvid-num-more{max-width:32px;padding:0}
+
+/* dropdowns */
+.vvid-between{display:flex;align-items:center;justify-content:space-between}
+.vvid-dropdown{width:100%;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.015);border-radius:.55rem;height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 .55rem;font-size:.68rem;margin-bottom:.45rem}
+
+/* responsivo */
+@media (max-width:1024px){
+  .video-right-panel{display:none}
+  .video-main{padding-inline:1rem}
+  .vm-prompt-box{flex-wrap:wrap}
+  .vm-prompt-generate{width:100%;justify-content:center}
+}
